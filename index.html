@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de Sombras CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Laboratório de Sombras CSS</h1>
+            <p>Domine box-shadow, text-shadow e crie profundidade realista</p>
+        </header>
+
+        <!-- PLAYGROUND INTERATIVO -->
+        <section class="lab-section">
+            <h2>Playground Interativo</h2>
+            <div class="playground">
+                <div class="controls">
+                    <div class="control-group">
+                        <label>Deslocamento X</label>
+                        <input type="range" id="offsetX" min="-50" max="50" value="10">
+                        <div class="value-display" id="valX">10px</div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Deslocamento Y</label>
+                        <input type="range" id="offsetY" min="-50" max="50" value="10">
+                        <div class="value-display" id="valY">10px</div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Blur (Desfoque)</label>
+                        <input type="range" id="blur" min="0" max="100" value="20">
+                        <div class="value-display" id="valBlur">20px</div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Spread (Expansão)</label>
+                        <input type="range" id="spread" min="-20" max="50" value="0">
+                        <div class="value-display" id="valSpread">0px</div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Opacidade</label>
+                        <input type="range" id="opacity" min="0" max="100" value="25">
+                        <div class="value-display" id="valOpacity">0.25</div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Cor</label>
+                        <input type="color" id="shadowColor" value="#000000">
+                    </div>
+
+                    <button class="toggle-btn" onclick="toggleInset()">
+                        Alternar Inset (Sombra interna)
+                    </button>
+                </div>
+
+                <div>
+                    <div class="preview-area">
+                        <div class="shadow-target" id="target">
+                            Preview
+                        </div>
+                    </div>
+                    <div class="code-output" id="codeOutput">
+                        box-shadow: 10px 10px 20px 0px rgba(0,0,0,0.25);
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESAFIOS PRÁTICOS -->
+        <section class="lab-section">
+            <h2>🎯 Desafios Práticos</h2>
+            <p style="margin-bottom: 20px; color: #64748b;">Tente recriar estes efeitos no playground acima, depois clique nos cards para ver a solução:</p>
+            
+            <div class="challenges-grid">
+                <div class="challenge-card" onclick="applyShadow('0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24)')">
+                    <h3>Cartão Suave</h3>
+                    <p>Sombra sutil para cards de interface. Material Design style.</p>
+                    <code style="font-size: 0.8em; color: #64748b;">
+                        0 1px 3px rgba(0,0,0,0.12)
+                    </code>
+                </div>
+
+                <div class="challenge-card" onclick="applyShadow('0 25px 50px -12px rgba(0,0,0,0.5)')">
+                    <h3>Modal Elevado</h3>
+                    <p>Sombra grande e suave para modais ou dropdowns importantes.</p>
+                    <code style="font-size: 0.8em; color: #64748b;">
+                        0 25px 50px -12px rgba(0,0,0,0.5)
+                    </code>
+                </div>
+
+                <div class="challenge-card" onclick="applyShadow('0 0 0 3px rgba(99,102,241,0.5), 0 10px 20px rgba(0,0,0,0.2)')">
+                    <h3>Input Focado</h3>
+                    <p>Combinação de glow colorido com sombra de profundidade.</p>
+                    <code style="font-size: 0.8em; color: #64748b;">
+                        0 0 0 3px rgba(99,102,241,0.5)
+                    </code>
+                </div>
+
+                <div class="challenge-card" onclick="applyShadow('5px 5px 0px 0px #000000, 10px 10px 0px 0px #666666')">
+                    <h3>Estilo Retro</h3>
+                    <p>Múltiplas sombras duras para efeito 3D retrô.</p>
+                    <code style="font-size: 0.8em; color: #64748b;">
+                        5px 5px 0px 0px #000
+                    </code>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIA DE TÉCNICAS -->
+        <section class="lab-section">
+            <h2>✨ Técnicas Avançadas</h2>
+            <div class="technique-examples">
+                <div class="tech-box layered-shadow">
+                    <div>
+                        <strong>Sombras em Camadas</strong><br>
+                        <small>Realismo profundo</small>
+                    </div>
+                </div>
+                <div class="tech-box neon-shadow">
+                    <div>
+                        <strong>Efeito Neon</strong><br>
+                        <small>Box-shadow colorido</small>
+                    </div>
+                </div>
+                <div class="tech-box inset-shadow">
+                    <div>
+                        <strong>Inset</strong><br>
+                        <small>Profundidade interna</small>
+                    </div>
+                </div>
+                <div class="tech-box float-shadow">
+                    <div>
+                        <strong>Flutuação</strong><br>
+                        <small>Elevação natural</small>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center; padding: 40px; background: #1e293b; border-radius: 12px;">
+                <div class="text-shadow-demo">Text-Shadow 3D</div>
+                <p style="color: #94a3b8; margin-top: 15px; font-size: 0.9em;">
+                    text-shadow: 2px 2px 0px #ec4899, 4px 4px 0px #6366f1...
+                </p>
+            </div>
+        </section>
+
+        <!-- DICAS RÁPIDAS -->
+        <section class="lab-section">
+            <h2>💡 Dicas Profissionais</h2>
+            <ul class="tips-list">
+                <li>
+                    <strong>Nunca use preto puro:</strong> Use rgba(0,0,0,0.1-0.3) ou cores do tema para sombras mais naturais.
+                </li>
+                <li>
+                    <strong>Sombras suaves:</strong> O blur deve ser maior que o offset para sombras realistas.
+                </li>
+                <li>
+                    <strong>Performance:</strong> Sombras grandes e múltiplas camadas podem impactar a performance em animações.
+                </li>
+                <li>
+                    <strong>Dark Mode:</strong> Em fundos escuros, use sombras brancas com baixa opacidade para elevação sutil.
+                </li>
+                <li>
+                    <strong>filter: drop-shadow():</strong> Use para PNGs transparentes - a sombra segue o formato da imagem, não a caixa.
+                </li>
+                <li>
+                    <strong>Escala:</strong> Quanto maior o elemento, maior e mais suave deve ser a sombra.
+                </li>
+            </ul>
+        </section>
+
+        <!-- EXERCÍCIO FINAL -->
+        <section class="lab-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="color: white; border-color: rgba(255,255,255,0.3);">🚀 Desafio Final</h2>
+            <p style="font-size: 1.1em; margin-bottom: 20px;">
+                Crie um botão que pareça "apertável" usando apenas box-shadow. 
+                Deve ter estado normal e estado hover (elevado).
+            </p>
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; font-family: monospace;">
+                /* Dica: Use inset para o estado normal e remova no hover */<br>
+                /* ou vice-versa para efeito de botão físico */
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let isInset = false;
+        
+        const inputs = {
+            offsetX: document.getElementById('offsetX'),
+            offsetY: document.getElementById('offsetY'),
+            blur: document.getElementById('blur'),
+            spread: document.getElementById('spread'),
+            opacity: document.getElementById('opacity'),
+            color: document.getElementById('shadowColor')
+        };
+
+        const displays = {
+            offsetX: document.getElementById('valX'),
+            offsetY: document.getElementById('valY'),
+            blur: document.getElementById('valBlur'),
+            spread: document.getElementById('valSpread'),
+            opacity: document.getElementById('valOpacity')
+        };
+
+        function updateShadow() {
+            const x = inputs.offsetX.value;
+            const y = inputs.offsetY.value;
+            const blur = inputs.blur.value;
+            const spread = inputs.spread.value;
+            const opacity = inputs.opacity.value / 100;
+            const color = hexToRgb(inputs.color.value);
+            
+            const shadowValue = `${isInset ? 'inset ' : ''}${x}px ${y}px ${blur}px ${spread}px rgba(${color.r},${color.g},${color.b},${opacity})`;
+            
+            document.getElementById('target').style.boxShadow = shadowValue;
+            
+            const codeText = isInset ? 
+                `box-shadow: inset ${x}px ${y}px ${blur}px ${spread}px rgba(${color.r},${color.g},${color.b},${opacity});` :
+                `box-shadow: ${x}px ${y}px ${blur}px ${spread}px rgba(${color.r},${color.g},${color.b},${opacity});`;
+            
+            document.getElementById('codeOutput').textContent = codeText;
+            
+            // Atualiza displays
+            displays.offsetX.textContent = x + 'px';
+            displays.offsetY.textContent = y + 'px';
+            displays.blur.textContent = blur + 'px';
+            displays.spread.textContent = spread + 'px';
+            displays.opacity.textContent = opacity;
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : { r: 0, g: 0, b: 0 };
+        }
+
+        function toggleInset() {
+            isInset = !isInset;
+            updateShadow();
+        }
+
+        function applyShadow(shadowValue) {
+            // Extrai valores e aplica aos inputs (simplificado para demonstração)
+            document.getElementById('target').style.boxShadow = shadowValue;
+            document.getElementById('codeOutput').textContent = `box-shadow: ${shadowValue};`;
+            
+            // Feedback visual
+            const target = document.getElementById('target');
+            target.style.transform = 'scale(1.1)';
+            setTimeout(() => target.style.transform = 'scale(1)', 200);
+        }
+
+        // Event listeners
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', updateShadow);
+        });
+
+        // Inicializa
+        updateShadow();
+    </script>
+</body>
+</html>
